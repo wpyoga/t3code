@@ -1,3 +1,5 @@
+import { useComposerEnterPreferences } from "../../composerEnterPreferences";
+import { ComposerEnterSettings } from "./ComposerEnterSettings";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
@@ -497,6 +499,8 @@ export function useSettingsRestore(onRestored?: () => void) {
     clearThemeHalves,
     themeHalves,
   } = useTheme();
+  const { enterAction, setEnterAction, automaticMethod, setAutomaticMethod } =
+    useComposerEnterPreferences();
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
 
@@ -507,6 +511,8 @@ export function useSettingsRestore(onRestored?: () => void) {
   const isBackgroundActivityDirty = hasChangedBackgroundActivitySettings(settings);
 
   const changedSettingLabels = [
+    ...(enterAction !== "auto" ? [gt`Enter action`] : []),
+    ...(automaticMethod !== "keyboard" ? [gt`Automatic Enter method`] : []),
     ...(theme !== "system" ? [gt`Theme`] : []),
     ...(!followSystem ? [gt`Follow system`] : []),
     ...(themeHalves !== null ? [gt`Theme mix`] : []),
@@ -719,6 +725,8 @@ export function useSettingsRestore(onRestored?: () => void) {
       notifyThemeRestoreFailure();
       return;
     }
+    setEnterAction("auto");
+    setAutomaticMethod("keyboard");
     updateSettings({
       appearanceContrast: DEFAULT_UNIFIED_SETTINGS.appearanceContrast,
       diffColorScheme: DEFAULT_UNIFIED_SETTINGS.diffColorScheme,
@@ -1284,6 +1292,7 @@ export function ChatSettingsPanel() {
             />
           }
         />
+        <ComposerEnterSettings />
         <SettingsRow
           {...setting("send-shortcut")}
           description={gt`Choose when Enter sends a prompt or inserts a new line`}

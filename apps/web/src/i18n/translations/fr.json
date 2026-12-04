@@ -22383,5 +22383,17 @@
   "08ec49219b8af68b": "Lister cette image disque nécessite plus de 128 Mo de données.",
   "4759a926847895e6": "Cette image disque contient plus de 100 000 entrées.",
   "329513aa4f6f5551": "Cette image disque utilise un format de compression impossible à prévisualiser. Les images zlib et ADC sont prises en charge.",
-  "9f09c8b236bb151d": "Ce fichier est stocké compressé et ne peut pas être prévisualisé."
+  "9f09c8b236bb151d": "Ce fichier est stocké compressé et ne peut pas être prévisualisé.",
+  "eba0ee773b69de66": "New line",
+  "3cd0a3366390c314": "Keyboard detection",
+  "19a64f5802f60391": "Mobile layout",
+  "ae7e152aa3b061b9": "Choose what plain Enter does in this browser. Automatic uses the selected detection method. Other send shortcuts stay unchanged.",
+  "5b2cfec57b97dfb9": "Reset Enter action to default",
+  "8227ef6207372e55": "Enter action",
+  "53f59162eb3c444d": "Insert a new line when keyboard geometry or viewport changes indicate an open software keyboard. Otherwise, use Send shortcut.",
+  "8de850d125519eef": "Insert a new line in the mobile layout, including with a physical keyboard. Otherwise, use Send shortcut.",
+  "13eaf1adc76c4a58": "Reset automatic Enter method to default",
+  "e92a135f84c727d3": "Automatic Enter method",
+  "b5da19546893cf94": "enter return send newline new line keyboard browser device automatic",
+  "eb5e9ccf2521f1f4": "enter keyboard detection software viewport mobile layout heuristic browser device"
 }

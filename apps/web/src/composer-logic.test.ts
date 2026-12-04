@@ -106,6 +106,58 @@ describe("composerSubmissionIntentForKey", () => {
   const enter = { key: "Enter", metaKey: false, ctrlKey: false, altKey: false, shiftKey: false };
 
   it.each([
+    ["auto", "keyboard", true, false, null],
+    ["auto", "keyboard", false, true, "foreground"],
+    ["auto", "mobile-layout", false, true, null],
+    ["auto", "mobile-layout", true, false, "foreground"],
+    ["newline", "keyboard", false, false, null],
+    ["newline", "mobile-layout", false, false, null],
+    ["send", "keyboard", true, true, "foreground"],
+    ["send", "mobile-layout", true, true, "foreground"],
+  ] as const)(
+    "uses %s with %s, keyboard %s, mobile layout %s",
+    (enterAction, enterAutoMethod, isSoftwareKeyboardOpen, isMobileViewport, expected) => {
+      expect(
+        composerSubmissionIntentForKey({
+          ...input,
+          event: enter,
+          enterAction,
+          enterAutoMethod,
+          isSoftwareKeyboardOpen,
+          isMobileViewport,
+        }),
+      ).toBe(expected);
+    },
+  );
+
+  it.each(["auto", "newline", "send"] as const)(
+    "keeps Shift+Enter and IME input safe in %s",
+    (enterAction) => {
+      for (const event of [
+        { ...enter, shiftKey: true },
+        { ...enter, isComposing: true },
+        { ...enter, keyCode: 229 },
+        { ...enter, repeat: true },
+      ]) {
+        expect(composerSubmissionIntentForKey({ ...input, event, enterAction })).toBeNull();
+      }
+      expect(
+        composerSubmissionIntentForKey({
+          ...input,
+          event: { ...enter, ctrlKey: true },
+          enterAction,
+        }),
+      ).toBe("foreground");
+    },
+  );
+
+  it("keeps the existing modifier preference in Automatic and overrides it in Send message", () => {
+    const modifier = { ...input, event: enter, sendShortcut: "mod-enter" as const };
+    expect(composerSubmissionIntentForKey({ ...modifier, enterAction: "auto" })).toBeNull();
+    expect(composerSubmissionIntentForKey({ ...modifier, enterAction: "send" })).toBe("foreground");
+  });
+
+  it.each([
     ["enter", "one line", false, "foreground"],
     ["enter", "two\nlines", false, "foreground"],
     ["mod-enter-multiline", "one line", false, "foreground"],

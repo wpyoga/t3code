@@ -21319,5 +21319,17 @@
   "08ec49219b8af68b": "このディスクイメージの一覧表示には 128 MB を超えるデータが必要です。",
   "4759a926847895e6": "このディスクイメージには 100,000 件を超える項目があります。",
   "329513aa4f6f5551": "このディスクイメージはプレビューできない圧縮形式を使用しています。zlib と ADC のイメージに対応しています。",
-  "9f09c8b236bb151d": "このファイルは圧縮されて保存されているため、プレビューできません。"
+  "9f09c8b236bb151d": "このファイルは圧縮されて保存されているため、プレビューできません。",
+  "eba0ee773b69de66": "New line",
+  "3cd0a3366390c314": "Keyboard detection",
+  "19a64f5802f60391": "Mobile layout",
+  "ae7e152aa3b061b9": "Choose what plain Enter does in this browser. Automatic uses the selected detection method. Other send shortcuts stay unchanged.",
+  "5b2cfec57b97dfb9": "Reset Enter action to default",
+  "8227ef6207372e55": "Enter action",
+  "53f59162eb3c444d": "Insert a new line when keyboard geometry or viewport changes indicate an open software keyboard. Otherwise, use Send shortcut.",
+  "8de850d125519eef": "Insert a new line in the mobile layout, including with a physical keyboard. Otherwise, use Send shortcut.",
+  "13eaf1adc76c4a58": "Reset automatic Enter method to default",
+  "e92a135f84c727d3": "Automatic Enter method",
+  "b5da19546893cf94": "enter return send newline new line keyboard browser device automatic",
+  "eb5e9ccf2521f1f4": "enter keyboard detection software viewport mobile layout heuristic browser device"
 }

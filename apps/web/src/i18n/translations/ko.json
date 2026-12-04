@@ -21168,5 +21168,17 @@
   "08ec49219b8af68b": "이 디스크 이미지의 목록을 표시하려면 128MB가 넘는 데이터가 필요합니다.",
   "4759a926847895e6": "이 디스크 이미지에는 100,000개가 넘는 항목이 있습니다.",
   "329513aa4f6f5551": "이 디스크 이미지는 미리 볼 수 없는 압축 형식을 사용합니다. zlib 및 ADC 이미지를 지원합니다.",
-  "9f09c8b236bb151d": "이 파일은 압축된 상태로 저장되어 있어 미리 볼 수 없습니다."
+  "9f09c8b236bb151d": "이 파일은 압축된 상태로 저장되어 있어 미리 볼 수 없습니다.",
+  "eba0ee773b69de66": "New line",
+  "3cd0a3366390c314": "Keyboard detection",
+  "19a64f5802f60391": "Mobile layout",
+  "ae7e152aa3b061b9": "Choose what plain Enter does in this browser. Automatic uses the selected detection method. Other send shortcuts stay unchanged.",
+  "5b2cfec57b97dfb9": "Reset Enter action to default",
+  "8227ef6207372e55": "Enter action",
+  "53f59162eb3c444d": "Insert a new line when keyboard geometry or viewport changes indicate an open software keyboard. Otherwise, use Send shortcut.",
+  "8de850d125519eef": "Insert a new line in the mobile layout, including with a physical keyboard. Otherwise, use Send shortcut.",
+  "13eaf1adc76c4a58": "Reset automatic Enter method to default",
+  "e92a135f84c727d3": "Automatic Enter method",
+  "b5da19546893cf94": "enter return send newline new line keyboard browser device automatic",
+  "eb5e9ccf2521f1f4": "enter keyboard detection software viewport mobile layout heuristic browser device"
 }

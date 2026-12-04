@@ -23,6 +23,14 @@ To free a default shortcut, choose **Unassign** from its row menu (**Reset to de
 
 Configure whether `Enter` sends or requires `mod+Enter` in **Settings → Chat → Send shortcut** (`Shift+Enter` always inserts a newline).
 
+**Settings → Chat → Enter action** controls plain Enter in this browser:
+
+- **Automatic** uses the selected **Automatic Enter method**. Keyboard detection inserts a new line when the software keyboard is detected. Mobile layout inserts a new line below the mobile layout breakpoint, including with a physical keyboard. Otherwise, Send shortcut applies.
+- **New line** always inserts a new line.
+- **Send message** always sends, including when a software keyboard is open.
+
+These two preferences stay in this browser. They do not change other devices or the native mobile app. Shift+Enter inserts a new line. Other send shortcuts stay unchanged. The Send button remains available.
+
 In the model picker, use `Left`/`Shift+Tab` to move to the provider list, `Right` to return to search or move into effort levels, and `Up`/`Down`/`Enter` to select.
 
 ## Copy pull request and thread references
