@@ -1,3 +1,4 @@
+import type { ComposerEnterBehavior } from "./composerEnterBehavior";
 import type { ClientSettings } from "@t3tools/contracts/settings";
 import type {
   AssistantCitation,
@@ -71,6 +72,8 @@ export function composerSubmissionIntentForKey(input: {
   context: Partial<ShortcutMatchContext>;
   platform?: string;
   isSoftwareKeyboardOpen: boolean;
+  isMobileViewport?: boolean;
+  enterBehavior?: ComposerEnterBehavior;
   isDraftThread: boolean;
   isRunning?: boolean;
   sendShortcut?: ClientSettings["sendShortcut"];
@@ -78,8 +81,17 @@ export function composerSubmissionIntentForKey(input: {
 }): ComposerSubmissionIntent | null {
   const { event } = input;
   if (event.isComposing || event.keyCode === 229 || event.repeat) return null;
-  if (input.isSoftwareKeyboardOpen && event.key === "Enter" && !event.metaKey && !event.ctrlKey)
-    return null;
+  if (event.key === "Enter" && !event.metaKey && !event.ctrlKey && !event.altKey) {
+    if (event.shiftKey) return null;
+    const automaticNewline =
+      input.enterBehavior === "mobile-layout"
+        ? input.isMobileViewport === true
+        : input.isSoftwareKeyboardOpen;
+    if (input.enterBehavior === "newline" || (input.enterBehavior !== "send" && automaticNewline)) {
+      return null;
+    }
+    if (input.enterBehavior === "send") return "foreground";
+  }
   const command = resolveShortcutCommand(event, input.keybindings, {
     ...(input.platform === undefined ? {} : { platform: input.platform }),
     context: {

@@ -847,6 +847,14 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("composer rich text tiptap bold italic markdown styled wysiwyg")],
   },
   {
+    id: "composer-enter-behavior",
+    title: msg("Enter behavior"),
+    to: "/settings/chat",
+    searchTerms: [
+      msg("enter return send newline keyboard viewport mobile layout automatic browser device"),
+    ],
+  },
+  {
     id: "send-shortcut",
     title: msg("Send shortcut"),
     to: "/settings/chat",
