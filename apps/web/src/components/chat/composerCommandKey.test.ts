@@ -79,6 +79,21 @@ function keyEvent(key: string, shiftKey: boolean) {
   return { key, shiftKey, ctrlKey: false, metaKey: false, altKey: false } as KeyboardEvent;
 }
 
+it.each([
+  { enterBehavior: "newline", isMobileViewport: false, sends: false },
+  { enterBehavior: "mobile-layout", isMobileViewport: true, sends: false },
+  { enterBehavior: "send", isMobileViewport: true, sends: true },
+] as const)("applies $enterBehavior in the editor", ({ sends, ...preferences }) => {
+  const { input, submitComposer } = setup("Hello", false);
+  const onKey = composerCommandKeyHandler({
+    ...input,
+    ...preferences,
+    isSoftwareKeyboardOpen: true,
+  });
+  onKey("Enter", keyEvent("Enter", false));
+  expect(submitComposer).toHaveBeenCalledTimes(sends ? 1 : 0);
+});
+
 describe.each([false, true])("composer list keys (rich text: %s)", (richText) => {
   it.each([
     { prompt: "1. item", key: "Enter", shift: true },

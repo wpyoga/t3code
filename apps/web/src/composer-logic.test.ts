@@ -106,6 +106,59 @@ describe("composerSubmissionIntentForKey", () => {
   const enter = { key: "Enter", metaKey: false, ctrlKey: false, altKey: false, shiftKey: false };
 
   it.each([
+    ["auto", true, false, null],
+    ["auto", false, true, "foreground"],
+    ["mobile-layout", false, true, null],
+    ["mobile-layout", true, false, "foreground"],
+    ["newline", false, false, null],
+    ["newline", true, true, null],
+    ["send", true, true, "foreground"],
+    ["send", false, false, "foreground"],
+  ] as const)(
+    "uses %s, keyboard %s, mobile layout %s",
+    (enterBehavior, isSoftwareKeyboardOpen, isMobileViewport, expected) => {
+      expect(
+        composerSubmissionIntentForKey({
+          ...input,
+          event: enter,
+          enterBehavior,
+          isSoftwareKeyboardOpen,
+          isMobileViewport,
+        }),
+      ).toBe(expected);
+    },
+  );
+
+  it.each(["auto", "mobile-layout", "newline", "send"] as const)(
+    "keeps Shift+Enter and IME input safe in %s",
+    (enterBehavior) => {
+      for (const event of [
+        { ...enter, shiftKey: true },
+        { ...enter, isComposing: true },
+        { ...enter, keyCode: 229 },
+        { ...enter, repeat: true },
+      ]) {
+        expect(composerSubmissionIntentForKey({ ...input, event, enterBehavior })).toBeNull();
+      }
+      expect(
+        composerSubmissionIntentForKey({
+          ...input,
+          event: { ...enter, ctrlKey: true },
+          enterBehavior,
+        }),
+      ).toBe("foreground");
+    },
+  );
+
+  it("keeps the existing modifier preference in Auto and overrides it in Send message", () => {
+    const modifier = { ...input, event: enter, sendShortcut: "mod-enter" as const };
+    expect(composerSubmissionIntentForKey({ ...modifier, enterBehavior: "auto" })).toBeNull();
+    expect(composerSubmissionIntentForKey({ ...modifier, enterBehavior: "send" })).toBe(
+      "foreground",
+    );
+  });
+
+  it.each([
     ["enter", "one line", false, "foreground"],
     ["enter", "two\nlines", false, "foreground"],
     ["mod-enter-multiline", "one line", false, "foreground"],

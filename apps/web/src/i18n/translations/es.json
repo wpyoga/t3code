@@ -22274,5 +22274,15 @@
   "08ec49219b8af68b": "Para listar esta imagen de disco se necesitan más de 128 MB de datos.",
   "4759a926847895e6": "Esta imagen de disco contiene más de 100.000 entradas.",
   "329513aa4f6f5551": "Esta imagen de disco usa un formato de compresión que no se puede previsualizar. Se admiten imágenes zlib y ADC.",
-  "9f09c8b236bb151d": "Este archivo está almacenado comprimido y no se puede previsualizar."
+  "9f09c8b236bb151d": "Este archivo está almacenado comprimido y no se puede previsualizar.",
+  "cea7783b6b66caca": "Detect an open software keyboard from keyboard geometry or viewport changes. Insert a new line when one is detected. Otherwise, use Send shortcut.",
+  "19a64f5802f60391": "Mobile layout",
+  "8de850d125519eef": "Insert a new line in the mobile layout, including with a physical keyboard. Otherwise, use Send shortcut.",
+  "eba0ee773b69de66": "New line",
+  "58e55fcc2c15b523": "Plain Enter always inserts a new line. Other send shortcuts stay unchanged.",
+  "386ccc657d7abb93": "Plain Enter always sends a message, including when a software keyboard is open. Shift+Enter inserts a new line.",
+  "ccd94de89793146c": "Saved in this browser.",
+  "b7358e022dc997a2": "Reset Enter behavior to default",
+  "eb968a3e55d7b40f": "Enter behavior",
+  "fe029e7bc895c4ab": "enter return send newline keyboard viewport mobile layout automatic browser device"
 }
